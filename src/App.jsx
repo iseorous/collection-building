@@ -237,7 +237,7 @@ function Compare() {
               <p className="ccard__body">
                 상대를 향해 알아차리고, 헤아리고,
                 <br />
-                그에 맞게 움직이는 노력
+                그에 맞게 노력하는 태도
               </p>
             </div>
           </AnimatedContent>
