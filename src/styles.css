@@ -107,9 +107,27 @@ strong { font-weight: 700; color: var(--ink); }
 .define__statement { margin: 0; max-width: 980px; }
 .define__statement-text.scroll-reveal-text { white-space: pre-line; font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.9vw, 38px); line-height: 1.55; color: var(--ink); }
 
+/* ── 섬세함 vs 세심함 ── */
+.compare { background: var(--sand); }
+.compare__grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: stretch; }
+.compare__grid > div:not(.compare__arrow) { height: 100%; }
+.compare__arrow { align-self: center; font-family: var(--serif); font-size: clamp(34px, 4vw, 52px); color: var(--ring); line-height: 1; }
+.ccard { height: 100%; border-radius: 24px; padding: 40px 36px; display: flex; flex-direction: column; gap: 10px; }
+.ccard__en { font-size: 12px; letter-spacing: 0.22em; }
+.ccard__ko { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 48px); margin-top: 6px; }
+.ccard__key { font-family: var(--serif); font-weight: 600; font-size: clamp(20px, 2vw, 26px); margin-top: 4px; }
+.ccard__body { margin-top: auto; padding-top: 22px; font-size: 16px; line-height: 1.75; }
+.ccard--trait { background: transparent; border: 1px dashed var(--soft); color: var(--ring); }
+.ccard--trait .ccard__en { color: var(--soft); }
+.ccard--trait .ccard__ko, .ccard--trait .ccard__key { color: var(--ring); }
+.ccard--attitude { background: var(--ink); color: var(--paper); }
+.ccard--attitude .ccard__en { color: var(--peach); }
+.ccard--attitude .ccard__key { color: var(--peach); }
+.ccard--attitude .ccard__body { color: rgba(246, 241, 235, 0.82); }
+
 /* ── cards ── */
 .card.spotlight-card { border-radius: 22px; padding: 34px 30px 36px; height: 100%; --spotlight-card-surface: #fffdfa !important; }
-.steps { background: var(--sand); }
+.steps { background: var(--paper); }
 .steps__grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .steps__grid > div:not(.steps__line) { height: 100%; position: relative; z-index: 1; }
 .steps__line { position: absolute; left: 6%; right: 6%; top: 50%; height: 1px; background: var(--line); transform-origin: 0 50%; z-index: 0; }
@@ -120,6 +138,7 @@ strong { font-weight: 700; color: var(--ink); }
 .step__body { color: var(--body); font-size: 16px; }
 
 /* ── standard ── */
+.standard { background: var(--sand); }
 .standard .lead { margin-top: -28px; }
 .standard__line { margin: 80px 0 22px; font-size: 15px; color: var(--ring); letter-spacing: 0.02em; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -127,7 +146,7 @@ strong { font-weight: 700; color: var(--ink); }
 .tile:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgba(43, 37, 34, 0.4); }
 .tile__n { font-family: var(--serif); color: var(--accent); font-weight: 700; }
 .tile p { font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.45; }
-.tile--2 { background: var(--sand); }
+.tile--2 { background: var(--paper); }
 .tile--3 { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .tile--3 .tile__n { color: var(--peach); }
 
@@ -358,6 +377,8 @@ strong { font-weight: 700; color: var(--ink); }
   .topbar__nav a:not(.is-active) { display: none; }
   .hero__inner { grid-template-columns: 1fr; }
   .hero__rings { justify-self: start; width: min(340px, 90%); }
+  .compare__grid { grid-template-columns: 1fr; }
+  .compare__arrow { justify-self: center; }
   .steps__grid, .tiles, .silence__grid, .empathy__grid, .versus, .problem__grid { grid-template-columns: 1fr; }
   .steps__line { display: none; }
   .step { min-height: 0; }

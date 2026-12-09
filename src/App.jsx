@@ -203,6 +203,59 @@ const STEPS = [
   { n: '03', ko: '움직임', en: 'ACT', body: ['헤아린 것에 맞게', '더하거나, 덜어내거나, 멈춘다'] }
 ];
 
+/* ───────────────── 섬세함 vs 세심함 ───────────────── */
+function Compare() {
+  return (
+    <section className="sec compare">
+      <div className="wrap">
+        <Eyebrow>섬세함과 세심함</Eyebrow>
+        <h2 className="h2 h2--big">
+          <Reveal>섬세함은 성향이고,</Reveal>
+          <Reveal delay={0.15}>
+            세심함은 <span className="hl">태도</span>다
+          </Reveal>
+        </h2>
+        <div className="compare__grid">
+          <AnimatedContent distance={70} direction="horizontal" reverse duration={1}>
+            <div className="ccard ccard--trait">
+              <span className="ccard__en">SENSITIVITY</span>
+              <h3 className="ccard__ko">섬세함</h3>
+              <p className="ccard__key">타고난 성향</p>
+              <p className="ccard__body">
+                작은 자극과 감정의 결을
+                <br />
+                예민하게 느끼는 기질
+              </p>
+            </div>
+          </AnimatedContent>
+          <motion.div
+            className="compare__arrow"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.6 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-20% 0px' }}
+            transition={{ duration: 0.7, ease, delay: 0.5 }}
+          >
+            ≠
+          </motion.div>
+          <AnimatedContent distance={70} direction="horizontal" duration={1} delay={0.15}>
+            <div className="ccard ccard--attitude">
+              <span className="ccard__en">ATTENTIVENESS</span>
+              <h3 className="ccard__ko">세심함</h3>
+              <p className="ccard__key">태도</p>
+              <p className="ccard__body">
+                상대를 향해 알아차리고, 헤아리고,
+                <br />
+                그에 맞게 움직이는 노력
+              </p>
+            </div>
+          </AnimatedContent>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Steps() {
   return (
     <section className="sec steps">
@@ -950,6 +1003,7 @@ export default function App() {
       <main>
         <Hero />
         <Define />
+        <Compare />
         <Steps />
         <Standard />
         <DesignValue />
