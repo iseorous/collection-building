@@ -138,7 +138,6 @@ strong { font-weight: 700; color: var(--ink); }
 .step__body { color: var(--body); font-size: 16px; }
 
 /* ── standard ── */
-.standard { background: var(--sand); }
 .standard .lead { margin-top: -28px; }
 .standard__line { margin: 80px 0 22px; font-size: 15px; color: var(--ring); letter-spacing: 0.02em; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -146,19 +145,19 @@ strong { font-weight: 700; color: var(--ink); }
 .tile:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgba(43, 37, 34, 0.4); }
 .tile__n { font-family: var(--serif); color: var(--accent); font-weight: 700; }
 .tile p { font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.45; }
-.tile--2 { background: var(--paper); }
+.tile--2 { background: var(--sand); }
 .tile--3 { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .tile--3 .tile__n { color: var(--peach); }
 
 /* ── design flow ── */
-.design { background: var(--paper); }
+.design { background: var(--sand); }
 .flow3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; align-items: stretch; }
 .flow3__cell { display: flex; align-items: center; }
 .flow3__node { flex: 1; border-radius: 22px; padding: 30px 26px; min-height: 230px; border: 1px solid var(--line); background: #fffdfa; display: flex; flex-direction: column; gap: 10px; }
 .flow3__node h3 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); }
 .flow3__node p { color: var(--body); font-size: 15.5px; }
 .flow3__en { font-size: 11.5px; letter-spacing: 0.22em; color: var(--ring); }
-.flow3__node--2 { background: var(--sand); }
+.flow3__node--2 { background: var(--paper); }
 .flow3__node--3 { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .flow3__node--3 p, .flow3__node--3 .flow3__en { color: rgba(246, 241, 235, 0.85); }
 .flow3__arrow { width: 48px; flex: 0 0 48px; color: var(--accent); margin: 0 6px; }

@@ -196,13 +196,6 @@ function Define() {
   );
 }
 
-/* ───────────────── STEPS ───────────────── */
-const STEPS = [
-  { n: '01', ko: '알아차림', en: 'NOTICE', body: ['상대가 말하지 않은', '필요나 불편을 감지한다'] },
-  { n: '02', ko: '헤아림', en: 'INTERPRET', body: ['그것이 상대에게 어떤 의미인지', '상대의 입장에서 이해한다'] },
-  { n: '03', ko: '움직임', en: 'ACT', body: ['헤아린 것에 맞게', '더하거나, 덜어내거나, 멈춘다'] }
-];
-
 /* ───────────────── 섬세함 vs 세심함 ───────────────── */
 function Compare() {
   return (
@@ -222,9 +215,7 @@ function Compare() {
               <h3 className="ccard__ko">섬세함</h3>
               <p className="ccard__key">타고난 성향</p>
               <p className="ccard__body">
-                작은 자극과 감정의 결을
-                <br />
-                예민하게 느끼는 기질
+                작은 자극이나 변화도 쉽게 혹은 예민하게 느끼는 기질
               </p>
             </div>
           </AnimatedContent>
@@ -250,42 +241,6 @@ function Compare() {
               </p>
             </div>
           </AnimatedContent>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Steps() {
-  return (
-    <section className="sec steps">
-      <div className="wrap">
-        <Eyebrow>세심함의 세 단계</Eyebrow>
-        <h2 className="h2">
-          <BlurText text="알아차리고, 헤아리고, 움직인다" animateBy="words" delay={160} direction="top" />
-        </h2>
-        <div className="steps__grid">
-          <motion.div
-            className="steps__line"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 1.6, ease }}
-          />
-          {STEPS.map((s, i) => (
-            <AnimatedContent key={s.n} distance={60} delay={0.15 * i} duration={0.9} blur={8}>
-              <SpotlightCard theme="light" spotlightColor="rgba(154, 78, 54, 0.22)" className="card step">
-                <span className="step__n">{s.n}</span>
-                <span className="step__en">{s.en}</span>
-                <h3 className="step__ko">{s.ko}</h3>
-                <p className="step__body">
-                  {s.body[0]}
-                  <br />
-                  {s.body[1]}
-                </p>
-              </SpotlightCard>
-            </AnimatedContent>
-          ))}
         </div>
       </div>
     </section>
@@ -1004,7 +959,6 @@ export default function App() {
         <Hero />
         <Define />
         <Compare />
-        <Steps />
         <Standard />
         <DesignValue />
         <Topic />
