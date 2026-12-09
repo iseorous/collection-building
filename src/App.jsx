@@ -876,6 +876,49 @@ function Hypotheses() {
 }
 
 /* ───────────────── CLOSING ───────────────── */
+/* ───────────────── CONCLUSION ───────────────── */
+function Conclusion() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'center 55%'] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const leftX = useTransform(p, [0, 0.85], [-70, 0]);
+  const rightX = useTransform(p, [0, 0.85], [70, 0]);
+  const partsOpacity = useTransform(p, [0.55, 0.85], [1, 0]);
+  const oneOpacity = useTransform(p, [0.75, 1], [0, 1]);
+  const oneScale = useTransform(p, [0.75, 1], [0.9, 1]);
+  return (
+    <section className="sec conclusion" ref={ref}>
+      <div className="wrap conclusion__inner">
+        <Eyebrow>결론</Eyebrow>
+        <div className="merge" aria-hidden="true">
+          <motion.div className="merge__ring merge__ring--ai" style={{ x: leftX }}>
+            <motion.span style={{ opacity: partsOpacity }}>AI</motion.span>
+          </motion.div>
+          <motion.div className="merge__ring merge__ring--human" style={{ x: rightX }}>
+            <motion.span style={{ opacity: partsOpacity }}>사람</motion.span>
+          </motion.div>
+          <motion.div className="merge__one" style={{ opacity: oneOpacity, scale: oneScale }}>
+            하나의 경험
+          </motion.div>
+        </div>
+        <h2 className="conclusion__text">
+          <Reveal>
+            <span className="conclusion__line">고객이 가치를 느끼는 순간은</span>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <span className="conclusion__line conclusion__line--dim">AI가 사람을 대신할 때가 아니라,</span>
+          </Reveal>
+          <Reveal delay={0.35}>
+            <span className="conclusion__line conclusion__line--strong">
+              <span className="hl">AI와 사람이 하나의 경험으로 이어질 때</span>다.
+            </span>
+          </Reveal>
+        </h2>
+      </div>
+    </section>
+  );
+}
+
 function Closing() {
   return (
     <section className="sec dark closing">
@@ -922,6 +965,7 @@ export default function App() {
         <Flow />
         <RQ />
         <Hypotheses />
+        <Conclusion />
         <Closing />
       </main>
     </>
